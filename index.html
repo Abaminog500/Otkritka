@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым Годом!</title>
+    <link rel="stylesheet" href="Otkritka.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Анимация 1: Падающий снег и новогодние элементы -->
+    <div class="snow-container" id="snow"></div>
+
+    <!-- Декор, Анимация 2 и Интерактив: Веревочка со слотами для фото рождественских носков -->
+    <div class="stockings-rope">
+        <div class="sock-slot" title="Нажми на носок!">
+            <img src="./Photos/Sock.jpg" alt="Носок 1" class="sock-img">
+        </div>
+        <div class="sock-slot" title="Нажми на носок!">
+            <img src="./Photos/Sock.jpg" alt="Носок 2" class="sock-img">
+        </div>
+        <div class="sock-slot" title="Нажми на носок!">
+            <img src="./Photos/Sock.jpg" alt="Носок 3" class="sock-img">
+        </div>
+        <div class="sock-slot" title="Нажми на носок!">
+            <img src="./Photos/Sock.jpg" alt="Носок 4" class="sock-img">
+        </div>
+        <div class="sock-slot" title="Нажми на носок!">
+            <img src="./Photos/Sock.jpg" alt="Носок 5" class="sock-img">
+        </div>
+        <div class="sock-slot" title="Нажми на носок!">
+            <img src="./Photos/Sock.jpg" alt="Носок 6" class="sock-img">
+        </div>
+    </div>
+
+    <!-- Основная открытка -->
+    <main class="card">
+        <div class="decor-top">✨❄️✨</div>
+        
+        <h1 class="title">С Наступающим Новым Годом!</h1>
+        <p class="subtitle">Нажимай на носочки сверху, открывай пожелания и зажигай огни!</p>
+
+        <!-- Таймер в стиле ёлочек -->
+        <div class="timer" id="timer">
+            <div class="tree-box">
+                <div class="tree-star">⭐</div>
+                <div class="tree-body">
+                    <span id="days">00</span>
+                    <small>дней</small>
+                </div>
+                <div class="tree-trunk"></div>
+            </div>
+
+            <div class="tree-box">
+                <div class="tree-star">⭐</div>
+                <div class="tree-body">
+                    <span id="hours">00</span>
+                    <small>часов</small>
+                </div>
+                <div class="tree-trunk"></div>
+            </div>
+
+            <div class="tree-box">
+                <div class="tree-star">⭐</div>
+                <div class="tree-body">
+                    <span id="minutes">00</span>
+                    <small>минут</small>
+                </div>
+                <div class="tree-trunk"></div>
+            </div>
+
+            <div class="tree-box">
+                <div class="tree-star">⭐</div>
+                <div class="tree-body">
+                    <span id="seconds">00</span>
+                    <small>секунд</small>
+                </div>
+                <div class="tree-trunk"></div>
+            </div>
+        </div>
+
+        <!-- Интерактив 1: Кнопка открытия пожелания -->
+        <div class="interactive-area">
+            <button class="btn wish-btn" id="wishBtn">🎁 Открыть пожелание</button>
+            <div class="wish-box" id="wishBox">
+                <p id="wishText">Нажми на кнопку, чтобы получить новогоднее предсказание!</p>
+            </div>
+        </div>
+
+        <!-- Интерактивы 2 и 3: Салют и Бенгальский огонь -->
+        <div class="btn-group">
+            <button class="btn firework-btn" id="fireworkBtn">🎆 Запустить фейерверк</button>
+            <button class="btn sparkler-btn" id="sparklerBtn">✨ Бенгальский огонь</button>
+        </div>
+    </main>
+
+    <!-- Контейнер для искр салюта, бенгальского огня и сладостей из носков -->
+    <div id="fireworks-container"></div>
+
+    <script>
+        // 1. Таймер реального времени до Нового года
+        function updateTimer() {
+            const now = new Date();
+            const nextYear = now.getFullYear() + 1;
+            const newYearDate = new Date(`January 1, ${nextYear} 00:00:00`);
+            const diff = newYearDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('timer').innerHTML = "<h2>🎉 С Новым Годом! 🎉</h2>";
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // 2. Генерация снежинок и падающих игрушек
+        const snowContainer = document.getElementById('snow');
+        
+        for (let i = 0; i < 35; i++) {
+            const flake = document.createElement('div');
+            flake.classList.add('snowflake');
+            flake.innerText = '❄';
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            flake.style.animationDelay = Math.random() * 5 + 's';
+            flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            flake.style.opacity = Math.random() * 0.6 + 0.3;
+            snowContainer.appendChild(flake);
+        }
+
+        const holidayItems = ['🎄', '⭐', '🎁', '🔔', '🍬'];
+        for (let i = 0; i < 20; i++) {
+            const item = document.createElement('div');
+            item.classList.add('holiday-drop');
+            const randomSymbol = holidayItems[Math.floor(Math.random() * holidayItems.length)];
+            item.innerText = randomSymbol;
+            if (randomSymbol === '💎') item.classList.add('icicle');
+
+            item.style.left = Math.random() * 96 + 'vw';
+            item.style.animationDuration = (Math.random() * 6 + 7) + 's';
+            item.style.animationDelay = Math.random() * 7 + 's';
+            item.style.fontSize = (Math.random() * 12 + 18) + 'px';
+            snowContainer.appendChild(item);
+        }
+
+        const fwContainer = document.getElementById('fireworks-container');
+
+        // 3. Интерактив для слотов с носками: выпадают сладости и подарки
+        const sockSlots = document.querySelectorAll('.sock-slot');
+        const treats = ['🍬', '🍭', '🍪', '🍊', '🎁', '✨', '🍫', '🧸'];
+
+        sockSlots.forEach(slot => {
+            slot.addEventListener('click', () => {
+                // Анимация подпрыгивания носка
+                slot.classList.remove('bounce');
+                void slot.offsetWidth;
+                slot.classList.add('bounce');
+
+                // Вылет сладостей из нижней части слота
+                const rect = slot.getBoundingClientRect();
+                const startX = rect.left + rect.width / 2;
+                const startY = rect.bottom - 10;
+
+                for (let i = 0; i < 9; i++) {
+                    const treat = document.createElement('div');
+                    treat.classList.add('treat-drop');
+                    treat.innerText = treats[Math.floor(Math.random() * treats.length)];
+                    treat.style.left = startX + 'px';
+                    treat.style.top = startY + 'px';
+                    treat.style.setProperty('--tx', (Math.random() * 160 - 80) + 'px');
+                    treat.style.setProperty('--ty', (Math.random() * 130 + 70) + 'px');
+
+                    fwContainer.appendChild(treat);
+                    setTimeout(() => treat.remove(), 1200);
+                }
+            });
+        });
+
+        // 4. Пожелания
+        const wishes = [
+            "В новом году тебя ждут яркие путешествия и незабываемые встречи! ✈️",
+            "Пусть все заветные мечты исполнятся легко и красиво! ✨",
+            "Желаю крепкого здоровья, уютных вечеров и огромного счастья! ☕",
+            "Пусть удача сопутствует во всех начинаниях, а кошелек приятно тяжелеет! 💰",
+            "Новый год принесет тебе вдохновение и повод улыбаться каждый день! 😊"
+        ];
+        const wishBtn = document.getElementById('wishBtn');
+        const wishBox = document.getElementById('wishBox');
+        const wishText = document.getElementById('wishText');
+
+        wishBtn.addEventListener('click', () => {
+            const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+            wishText.innerText = randomWish;
+            wishBox.classList.add('active');
+            wishBtn.innerText = "🎁 Еще одно пожелание";
+        });
+
+        // 5. Салют
+        const fireworkBtn = document.getElementById('fireworkBtn');
+        const colors = ['#ff3838', '#ff9f1a', '#fff200', '#32ff7e', '#18dcff', '#7d5fff'];
+
+        fireworkBtn.addEventListener('click', () => {
+            for (let burst = 0; burst < 3; burst++) {
+                setTimeout(() => {
+                    const x = Math.random() * (window.innerWidth - 100) + 50;
+                    const y = Math.random() * (window.innerHeight * 0.6) + 50;
+                    createBurst(x, y);
+                }, burst * 250);
+            }
+        });
+
+        function createBurst(x, y) {
+            for (let i = 0; i < 30; i++) {
+                const spark = document.createElement('div');
+                spark.classList.add('spark');
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                spark.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = Math.random() * 100 + 40;
+                spark.style.setProperty('--tx', Math.cos(angle) * velocity + 'px');
+spark.style.setProperty('--ty', Math.sin(angle) * velocity + 'px');
+fwContainer.appendChild(spark);
+setTimeout(() => spark.remove(), 1000);
+}
+}
+// 6. Волшебный бенгальский огонь за курсором
+const sparklerBtn = document.getElementById('sparklerBtn');
+let isSparklerActive = false;
+sparklerBtn.addEventListener('click', () => {
+isSparklerActive = !isSparklerActive;
+sparklerBtn.classList.toggle('active', isSparklerActive);
+sparklerBtn.innerText = isSparklerActive ? '🔥 Потушить огонек' : '✨ Бенгальский огонь';
+});
+function spawnSparklerTrail(x, y) {
+if (!isSparklerActive) return;
+for (let i = 0; i < 3; i++) {
+const trail = document.createElement('div');
+trail.classList.add('sparkler-spark');
+trail.style.left = x + 'px';
+trail.style.top = y + 'px';
+const angle = Math.random() * Math.PI * 2;
+const distance = Math.random() * 45 + 10;
+trail.style.setProperty('--sx', Math.cos(angle) * distance + 'px');
+trail.style.setProperty('--sy', (Math.sin(angle) * distance + 25) + 'px');
+fwContainer.appendChild(trail);
+setTimeout(() => trail.remove(), 600);
+}
+}
+window.addEventListener('mousemove', (e) => {
+spawnSparklerTrail(e.clientX, e.clientY);
+});
+window.addEventListener('touchmove', (e) => {
+if (e.touches.length > 0) {
+spawnSparklerTrail(e.touches[0].clientX, e.touches[0].clientY);
+}
+});
+    </script>
+</body>
+</html>

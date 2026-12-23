@@ -1,0 +1,395 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    overflow: hidden;
+    padding: 20px;
+    background-color: #091322;
+    background-image: 
+        linear-gradient(rgba(8, 16, 30, 0.55), rgba(8, 16, 30, 0.75)),
+        url('./Photos/New_Year.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* --- СНЕГ И ИГРУШКИ --- */
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: #fff;
+    user-select: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-30px) rotate(0deg); }
+    100% { transform: translateY(105vh) rotate(360deg); }
+}
+
+.holiday-drop {
+    position: absolute;
+    top: -50px;
+    user-select: none;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+    animation: fallSwing ease-in-out infinite;
+}
+
+.holiday-drop.icicle {
+    display: inline-block;
+    filter: drop-shadow(0 0 8px rgba(135, 206, 250, 0.8));
+    animation: fallIcicle linear infinite;
+}
+
+@keyframes fallSwing {
+    0% { transform: translateY(-50px) translateX(0px) rotate(-12deg); }
+    25% { transform: translateY(25vh) translateX(18px) rotate(12deg); }
+    50% { transform: translateY(52vh) translateX(-18px) rotate(-12deg); }
+    75% { transform: translateY(78vh) translateX(18px) rotate(12deg); }
+    100% { transform: translateY(106vh) translateX(0px) rotate(-12deg); }
+}
+
+@keyframes fallIcicle {
+    0% { transform: translateY(-50px) scaleY(1.6) scaleX(0.75); }
+    100% { transform: translateY(106vh) scaleY(1.6) scaleX(0.75); }
+}
+
+/* --- ВЕРЕВОЧКА И ИНТЕРАКТИВНЫЕ СЛОТЫ ДЛЯ НОСКОВ --- */
+.stockings-rope {
+    position: fixed;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 0 25px;
+    z-index: 4;
+    border-top: 3px dashed #ffd700;
+    pointer-events: none;
+}
+
+.sock-slot {
+    position: relative;
+    width: 65px;
+    height: 85px;
+    margin-top: -2px;
+    transform-origin: top center;
+    animation: swaySock 3s ease-in-out infinite alternate;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.sock-slot:nth-child(even) {
+    animation-delay: 1.5s;
+}
+
+.sock-slot:hover {
+    filter: drop-shadow(0 0 12px #ffd700);
+}
+
+.sock-slot.bounce {
+    animation: sockJump 0.5s ease;
+}
+
+.sock-slot::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 14px;
+    background: #d4af37;
+    border-radius: 2px;
+    z-index: 2;
+}
+
+.sock-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px dashed rgba(255, 215, 0, 0.6);
+    border-radius: 8px 8px 20px 8px;
+    font-size: 11px;
+    color: #ffd700;
+    text-align: center;
+    line-height: 80px;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.6));
+}
+
+@keyframes swaySock {
+    0% { transform: rotate(-6deg); }
+    100% { transform: rotate(6deg); }
+}
+
+@keyframes sockJump {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    35% { transform: scale(1.22) rotate(-14deg); }
+    70% { transform: scale(1.12) rotate(14deg); }
+}
+
+/* Выпадающие из носков сладости */
+.treat-drop {
+    position: absolute;
+    font-size: 22px;
+    user-select: none;
+    animation: dropTreat 1.2s cubic-bezier(0.25, 0.8, 0.5, 1) forwards;
+}
+
+@keyframes dropTreat {
+    0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(220deg);
+        opacity: 0;
+    }
+}
+
+/* --- КАРТОЧКА ОТКРЫТКИ --- */
+.card {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+    width: 100%;
+    background: rgba(15, 25, 42, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    border-radius: 24px;
+    padding: 35px 25px;
+    margin-top: 40px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.decor-top {
+    font-size: 24px;
+    margin-bottom: 5px;
+    letter-spacing: 5px;
+}
+
+.title {
+    font-family: 'Marck Script', cursive;
+    font-size: 44px;
+    color: #ffd700;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    margin-bottom: 8px;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #e2e8f0;
+    margin-bottom: 22px;
+}
+
+/* --- ТАЙМЕР В СТИЛЕ ЁЛОК --- */
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tree-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 115px;
+}
+
+.tree-star {
+    font-size: 20px;
+    margin-bottom: -8px;
+    z-index: 2;
+    filter: drop-shadow(0 0 6px #ffd700);
+}
+
+.tree-body {
+    width: 100%;
+    height: 115px;
+    clip-path: polygon(
+        50% 0%, 
+        82% 35%, 68% 35%, 
+        92% 68%, 76% 68%, 
+        100% 100%, 0% 100%, 
+        24% 68%, 8% 68%, 
+        32% 35%, 18% 35%
+    );
+    background: linear-gradient(180deg, #2ecc71 0%, #1e8449 55%, #145a32 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 12px;
+}
+
+.tree-body span {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    line-height: 1;
+}
+
+.tree-body small {
+    font-size: 10px;
+    color: #ffd700;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 3px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.tree-trunk {
+    width: 22px;
+    height: 14px;
+    background: #5d4037;
+    border-radius: 0 0 4px 4px;
+}
+
+/* --- КНОПКИ --- */
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    border-radius: 50px;
+    padding: 13px 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(0.96); }
+
+.wish-btn {
+    background: linear-gradient(135deg, #ff4757, #ff6b81);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+    margin-bottom: 12px;
+}
+
+.wish-box {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1.4;
+    border: 1px dashed rgba(255, 215, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.wish-box.active {
+    background: rgba(255, 215, 0, 0.18);
+    border-style: solid;
+}
+
+.firework-btn {
+    background: linear-gradient(135deg, #ffa502, #ffd32a);
+    color: #1e272e;
+    box-shadow: 0 6px 20px rgba(255, 165, 2, 0.4);
+}
+
+.sparkler-btn {
+    background: linear-gradient(135deg, #00d2d3, #54a0ff);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(84, 160, 255, 0.4);
+}
+
+.sparkler-btn.active {
+    background: linear-gradient(135deg, #ff9f43, #ee5253);
+    box-shadow: 0 0 20px rgba(255, 159, 67, 0.8);
+}
+
+/* --- ИСКРЫ САЛЮТА И БЕНГАЛЬСКОГО ОГНЯ --- */
+#fireworks-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.spark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+.sparkler-spark {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff799;
+    box-shadow: 0 0 8px #ffd700, 0 0 14px #ff9f1a;
+    animation: sparklerFly 0.6s ease-out forwards;
+}
+
+@keyframes sparklerFly {
+    0% {
+        transform: translate(0, 0) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--sx), var(--sy)) scale(0);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .sock-slot { width: 45px; height: 60px; }
+    .title { font-size: 34px; }
+    .timer { gap: 6px; }
+    .tree-box { width: 76px; }
+    .tree-body { height: 95px; padding-bottom: 8px; }
+    .tree-body span { font-size: 18px; }
+    .tree-body small { font-size: 8px; }
+}
